@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: platformcaching-deploy
+  namespace: redis
+spec:
+  selector:
+    matchLabels:
+      app: platformcaching-deploy
+  template:
+    metadata:
+      labels:
+        app: platformcaching-deploy
+    spec:
+      containers:
+      - name: platformcaching-deploy
+        #image: srinivas080801/cryptography:latest
+        image: lipun9/redis-ms:v3
+        ports:
+        - containerPort: 8081
